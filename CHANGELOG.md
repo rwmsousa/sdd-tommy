@@ -4,6 +4,12 @@
 
 Version history of Tommy, the Spec-Driven Development framework (**Specify → Prompt → Codegen**) for Claude Code, Cursor, and GitHub Copilot. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
+## [0.6.0] — 2026-12-05
+
+### Changed
+
+- **`/tommy-open-pr` (Claude Code) watches the CI and fixes failures.** After opening the PR/MR it follows the workflows, reads the logs of failing runs, fixes the root cause, commits and pushes (plain push to the PR branch) and repeats until every check is green. It is pre-authorized only for those fix commits and pushes, never weakens a check (no skipped tests, silencers or relaxed workflows), only reports failures it cannot fix by code (secrets, quota, infrastructure), and stops after 5 rounds, 90 minutes or no progress. It waits for the run of the new commit before watching, so a `no checks reported` right after a push is not taken as success.
+
 ## [0.5.0] — 2026-11-21
 
 ### Added
@@ -206,6 +212,12 @@ First version published to npm as **`sdd-tommy`**. Consolidates the framework's 
 [English](#changelog--tommy-sdd-tommy) | **Português**
 
 Histórico de versões do Tommy, o framework de Spec-Driven Development (**Specify → Prompt → Codegen**) para Claude Code, Cursor e GitHub Copilot. O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
+
+## [0.6.0] — 2026-12-05
+
+### Alterado
+
+- **`/tommy-open-pr` (Claude Code) acompanha o CI e corrige as falhas.** Depois de abrir o PR/MR, ele segue os workflows, lê o log das execuções que falham, corrige a causa raiz, commita e faz push (push simples na branch do PR) e repete até todos os checks ficarem verdes. Só os commits de correção e esse push estão pré-autorizados; nunca enfraquece um check (sem pular testes, sem silenciadores, sem relaxar workflow), apenas reporta falhas que não se resolvem com código (segredos, cota, infraestrutura) e para depois de 5 rodadas, 90 minutos ou nenhum progresso. Espera o run do commit novo antes de assistir, então um `no checks reported` logo após um push não é tomado como sucesso.
 
 ## [0.5.0] — 2026-11-21
 
