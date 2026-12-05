@@ -56,7 +56,7 @@ Agentes (subagentes com `tools:` restrito por papel):
 O `tommy-git` é orquestrado por dois comandos independentes — commit e abertura de PR/MR são confirmações separadas, nunca encadeadas automaticamente:
 
 - `/tommy-commit` — analisa `git status`/`git diff`, propõe mensagem(ns) no padrão Conventional Commits (skill `tommy-conventional-commits`) e só commita após confirmação. Múltiplos commits por branch/plano são esperados (um por item de checklist concluído, por exemplo) — o agente nunca força um único commit gigante por feature.
-- `/tommy-open-pr` — detecta o provedor Git do projeto, sobe a branch e abre o PR/MR, confirmando antes de cada ação visível (push e criação do PR/MR).
+- `/tommy-open-pr` — detecta o provedor Git do projeto, sobe a branch e abre o PR/MR, confirmando antes de cada ação visível (push e criação do PR/MR). Depois acompanha os workflows do CI e corrige as falhas (commit e push simples na branch do PR) até todos os checks ficarem verdes.
 
 **Nenhum outro agente do Tommy dispara `tommy-git` automaticamente** — `tommy-codegen`, por exemplo, só sugere o próximo passo, para respeitar a regra de nunca commitar sem pedido explícito do usuário.
 
