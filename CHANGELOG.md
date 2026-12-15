@@ -4,7 +4,7 @@
 
 Version history of Tommy, the Spec-Driven Development framework (**Specify → Prompt → Codegen**) for Claude Code, Cursor, and GitHub Copilot. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [0.7.0] — 2026-12-15
 
 ### Added
 
@@ -218,6 +218,12 @@ First version published to npm as **`sdd-tommy`**. Consolidates the framework's 
 [English](#changelog--tommy-sdd-tommy) | **Português**
 
 Histórico de versões do Tommy, o framework de Spec-Driven Development (**Specify → Prompt → Codegen**) para Claude Code, Cursor e GitHub Copilot. O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
+
+## [0.7.0] — 2026-12-15
+
+### Adicionado
+
+- **Plugin `i-have-adhd` (Claude Code).** O instalador passa a rodar `claude plugin marketplace add ayghri/i-have-adhd` e `claude plugin install i-have-adhd@i-have-adhd` junto das demais integrações. Estilo de saída sob demanda via `/i-have-adhd`; nunca altera specs, planos, código nem mensagens de commit/PR.
 
 ## [0.6.0] — 2026-12-05
 
