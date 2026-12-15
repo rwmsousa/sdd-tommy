@@ -180,10 +180,29 @@ function runIntegration(label, bin, args, cwd, report) {
   }
 }
 
+// i-have-adhd (https://github.com/ayghri/i-have-adhd) is an output-style plugin
+// for Claude Code, installed through the official `claude plugin` CLI. Both
+// steps are idempotent; a failure only becomes a report note.
+const ADHD_REPO = "ayghri/i-have-adhd";
+const ADHD_PLUGIN = "i-have-adhd@i-have-adhd";
+
+function installAdhdPlugin(report) {
+  const manual = `claude plugin marketplace add ${ADHD_REPO} && claude plugin install ${ADHD_PLUGIN}`;
+  try {
+    execFileSync("claude", ["plugin", "marketplace", "add", ADHD_REPO], { stdio: ["ignore", "pipe", "pipe"], timeout: 120000 });
+    execFileSync("claude", ["plugin", "install", ADHD_PLUGIN], { stdio: ["ignore", "pipe", "pipe"], timeout: 120000 });
+    report.written.push(`Plugin ${ADHD_PLUGIN} — Claude Code (use /i-have-adhd)`);
+  } catch (err) {
+    const stderr = err.stderr?.toString().trim().split(/\r?\n/).pop() ?? err.message;
+    report.notes.push(`Não foi possível instalar o plugin i-have-adhd: ${stderr}. Rode manualmente: ${manual}`);
+  }
+}
+
 // Wires RTK (command-output compression) and Graphify (code graph skill/rules)
 // into each selected tool. RTK and Graphify own their own config writes and
 // merge into existing files; Tommy only invokes their official CLIs.
 export function configureIntegrations(tools, targetDir, report) {
+  if (tools.includes("claude-code")) installAdhdPlugin(report);
   const results = detectPrerequisites();
   const rtk = results.find((r) => r.name === "rtk");
   const graphify = results.find((r) => r.name === "graphify");

@@ -21,6 +21,8 @@ Rode `npx sdd-tommy@latest` e escolha "Claude Code" no prompt (pode combinar com
 
 **Pré-requisitos (RTK + Graphify)**: na mesma execução, após confirmação, o instalador instala uv, Graphify (`graphifyy`) e RTK em `~/.local/bin` e roda as integrações oficiais de cada um para o Claude Code: `rtk init -g --auto-patch` (hook `PreToolUse` em `~/.claude/settings.json` + `~/.claude/RTK.md`) e `graphify install` (skill em `~/.claude/skills/graphify/` + registro em `~/.claude/CLAUDE.md`). O merge do `settings.json` do Tommy preserva esses hooks em reinstalações. Confira com `npx sdd-tommy@latest --doctor`.
 
+**Plugin `i-have-adhd`**: na mesma etapa de integrações, o instalador roda `claude plugin marketplace add ayghri/i-have-adhd` e `claude plugin install i-have-adhd@i-have-adhd` ([repositório](https://github.com/ayghri/i-have-adhd)). É um estilo de saída para leitor com TDAH (ação primeiro, passos numerados, sem preâmbulo/fecho), ativado sob demanda com `/i-have-adhd` (desliga com "stop adhd mode" ou "normal mode"). Vale também para as respostas dos comandos e agentes Tommy quando ativado; não altera specs, planos, código nem mensagens de commit/PR.
+
 ## Fases, agentes e comandos
 
 ### `/tommy` — ponto de entrada padrão

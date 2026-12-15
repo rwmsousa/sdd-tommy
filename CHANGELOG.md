@@ -4,6 +4,12 @@
 
 Version history of Tommy, the Spec-Driven Development framework (**Specify → Prompt → Codegen**) for Claude Code, Cursor, and GitHub Copilot. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **`i-have-adhd` plugin (Claude Code).** The installer now runs `claude plugin marketplace add ayghri/i-have-adhd` and `claude plugin install i-have-adhd@i-have-adhd` with the other integrations. On-demand output style via `/i-have-adhd`; it never alters specs, plans, code or commit/PR messages.
+
 ## [0.6.0] — 2026-12-05
 
 ### Changed

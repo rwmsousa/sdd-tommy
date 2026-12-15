@@ -175,6 +175,7 @@ export async function runInstall() {
       console.log(`  - Prerequisites -> ${missingManaged.map((t) => t.name).join(", ")} (official installers, user space)`);
     }
     console.log("  - RTK hooks and Graphify skill/rules for the selected tools (via their own CLIs)");
+    if (tools.includes("claude-code")) console.log("  - i-have-adhd plugin for Claude Code (claude plugin install i-have-adhd@i-have-adhd)");
   }
   console.log("  Existing JSON configs are merged, never blindly overwritten; any changed file is backed up first.");
   console.log("");
